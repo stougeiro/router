@@ -1,11 +1,13 @@
-![PHP](https://img.shields.io/badge/PHP-%20^8.2-777BB4)
+[English](README.md) | [Português](README.pt.md)
+
+![PHP](https://img.shields.io/badge/PHP-%20^8.3-777BB4)
 ![PHPStan-Level](https://img.shields.io/badge/PHPStan-Level%209-224488)
 ![Pest-php](https://img.shields.io/badge/Tests-Passed-019733)
 ![License](https://img.shields.io/badge/License-MIT-777)
 
 # Router
 
-A minimalist, high-performance router for PHP 8.2+ focused exclusively on route resolution. It returns a controller and variables — nothing more. Middleware, request handling, and response generation are intentionally left to dedicated components, keeping routing predictable, fast, and easy to reason about.
+A minimalist, high-performance router for PHP 8.3+ focused exclusively on route resolution. It returns a controller and variables — nothing more. Middleware, request handling, and response generation are intentionally left to dedicated components, keeping routing predictable, fast, and easy to reason about.
 
 ## ✨ Features
 
