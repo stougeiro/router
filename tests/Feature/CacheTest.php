@@ -55,3 +55,17 @@ it('loads from cache when withCache is true and cache exists', function () {
 
     expect($this->cache->has('routes'))->toBeTrue();
 });
+
+it('falls back to empty routes when the cache payload is invalid', function () {
+    $cache = $this->createMock(\STDW\Contract\Cache\CacheInterface::class);
+    $cache->method('has')->willReturn(true);
+    $cache->method('get')->willReturn('invalid');
+
+    $collection = new \STDW\Http\Router\RouteCollection($cache);
+    $router = new \STDW\Http\Router\Router($collection, $cache, true);
+
+    $_SERVER['REQUEST_URI'] = '/missing';
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+
+    expect($router->match(new \STDW\Http\Request()))->toBeNull();
+});

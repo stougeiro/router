@@ -68,3 +68,13 @@ it('matches route with slug placeholder', function () {
         ->and($route->getMap())->toBe('posts/{slug:slug}')
         ->and($route->getVariables())->toBe(['slug' => 'hello-world']);
 });
+
+it('returns null when no segment group exists', function () {
+    $this->collection->load(__DIR__ . '/../Unit/stubs/routes.php');
+    $router = new \STDW\Http\Router\Router($this->collection, $this->cache, false);
+
+    $_SERVER['REQUEST_URI'] = '/a/b/c/d/e';
+    $_SERVER['REQUEST_METHOD'] = 'GET';
+
+    expect($router->match(new \STDW\Http\Request()))->toBeNull();
+});
