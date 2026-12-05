@@ -38,7 +38,7 @@ return [
     'router.load.cache' => Scenario::make(
         iterations: 1000,
         setup: static function () use ($routes): RouterFixture {
-            return RouterFixture::create(withCache: true);
+            return RouterFixture::create(useCache: true);
         },
         run: static function (RouterFixture $fixture) use ($routes): void {
             (new RouteCollection($fixture->cache))->load($routes);
