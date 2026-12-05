@@ -63,7 +63,10 @@ $cache = new Cache(new CacheConfig([
 $collection = new RouteCollection($cache);
 $collection->load(__DIR__ . '/routes.php');
 
-$router = new Router($collection, $cache, true);
+$router = new Router($collection, $cache);
+
+// Sem cache:
+// $router = new Router($collection);
 $route = $router->match($request);
 
 // $route->getController() → classe do controller
