@@ -10,7 +10,7 @@ trait CacheableTrait
      */
     protected function hasRoutesInCache(): bool
     {
-        return $this->cache->has(self::CACHE_KEY);
+        return $this->cache !== null && $this->cache->has(self::CACHE_KEY);
     }
 
     /**
@@ -27,7 +27,7 @@ trait CacheableTrait
          *   'names': array<string, string>
          * } $cached
          */
-        $cached = $this->cache->get(self::CACHE_KEY, []);
+        $cached = $this->cache?->get(self::CACHE_KEY, []) ?? [];
 
         if (is_object($cached)) {
             $encoded = json_encode($cached);
@@ -65,13 +65,6 @@ trait CacheableTrait
      */
     protected function setRoutesToCache(array $collection): void
     {
-        $this->cache->set(self::CACHE_KEY, $collection);
-    }
-
-    /** @return void
-     */
-    protected function clearRoutesCache(): void
-    {
-        $this->cache->delete(self::CACHE_KEY);
+        $this->cache?->set(self::CACHE_KEY, $collection);
     }
 }

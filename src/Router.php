@@ -15,7 +15,6 @@ class Router implements RouterInterface
 {
     use CacheableTrait;
 
-
     /**
      * @var array{
      *   'routes': array<int, array<string, array<string, array<string, string>>>>,
@@ -27,19 +26,22 @@ class Router implements RouterInterface
 
     /**
      * @param RouteCollectionInterface $collection
-     * @param CacheInterface $cache
-     * @param bool $withCache
+     * @param null|CacheInterface $cache
      * @return void
      */
     public function __construct(
         protected RouteCollectionInterface $collection,
-        protected CacheInterface $cache,
-        protected bool $withCache = false,
+        protected ?CacheInterface $cache = null,
     ) {
-        if ( ! $this->withCache)
-        {
-            $this->clearRoutesCache();
-
+        if ($this->cache !== null && $this->hasRoutesInCache()) {
+            /**
+             * @var array{
+             *   'routes': array<int, array<string, array<string, array<string, string>>>>,
+             *   'names': array<string, string>
+             * } $resultset
+             */
+            $resultset = $this->getRoutesFromCache();
+        } else {
             /**
              * @var array{
              *   'routes': array<int, array<string, array<string, array<string, string>>>>,
@@ -47,34 +49,9 @@ class Router implements RouterInterface
              * } $resultset
              */
             $resultset = $this->collection->all();
-            $this->data = $resultset;
-
-            return;
-        }
-
-        if( ! $this->hasRoutesInCache()) {
-            /**
-             * @var array{
-             *   'routes': array<int, array<string, array<string, array<string, string>>>>,
-             *   'names': array<string, string>
-             * } $resultset
-             */
-            $resultset = $this->collection->all();
-            $this->data = $resultset;
 
             $this->setRoutesToCache($resultset);
-
-            return;
         }
-
-
-        /**
-         * @var array{
-         *   'routes': array<int, array<string, array<string, array<string, string>>>>,
-         *   'names': array<string, string>
-         * } $resultset
-         */
-        $resultset = $this->getRoutesFromCache();
 
         $this->data = $resultset;
     }

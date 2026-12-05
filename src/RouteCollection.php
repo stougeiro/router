@@ -29,11 +29,11 @@ class RouteCollection implements RouteCollectionInterface
 
 
     /**
-     * @param CacheInterface $cache
+     * @param null|CacheInterface $cache
      * @return void
      */
     public function __construct(
-        protected CacheInterface $cache,
+        protected ?CacheInterface $cache = null,
     ) {
         $this->parser = new RouteParser();
     }
