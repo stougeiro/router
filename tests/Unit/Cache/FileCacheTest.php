@@ -18,7 +18,7 @@ it('saves and retrieves routes with file handler', function () {
     $file = __DIR__ . '/../../Unit/stubs/routes.php';
     $this->collection->load($file);
 
-    $router = new \STDW\Http\Router\Router($this->collection, $this->cache, true);
+    $router = new \STDW\Http\Router\Router($this->collection, $this->cache);
 
     expect($this->cache->has('routes'))->toBeTrue();
 });

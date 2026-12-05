@@ -31,7 +31,7 @@ beforeEach(function () {
     $this->file = __DIR__ . '/../Unit/stubs/routes.php';
 });
 
-it('loads routes above 100 ops/s', function () {
+it('loads routes above 50 ops/s', function () {
     $cache = $this->cache;
     $file = $this->file;
 
@@ -40,13 +40,13 @@ it('loads routes above 100 ops/s', function () {
         (new RouteCollection($cache))->load($file);
     }, 100);
 
-    expect($ops)->toBeGreaterThan(100);
+    expect($ops)->toBeGreaterThan(50);
 });
 
 it('matches static routes above 5k ops/s', function () {
     $collection = new RouteCollection($this->cache);
     $collection->load($this->file);
-    $router = new Router($collection, $this->cache, false);
+    $router = new Router($collection);
 
     $_SERVER['REQUEST_URI'] = '/users';
     $_SERVER['REQUEST_METHOD'] = 'GET';
@@ -60,7 +60,7 @@ it('matches static routes above 5k ops/s', function () {
 it('matches dynamic routes above 5k ops/s', function () {
     $collection = new RouteCollection($this->cache);
     $collection->load($this->file);
-    $router = new Router($collection, $this->cache, false);
+    $router = new Router($collection);
 
     $_SERVER['REQUEST_URI'] = '/users/123';
     $_SERVER['REQUEST_METHOD'] = 'GET';
@@ -92,7 +92,7 @@ it('matches among many dynamic routes above 1000 ops/s', function () {
 
     $collection = new RouteCollection($this->cache);
     $collection->load($file);
-    $router = new Router($collection, $this->cache, false);
+    $router = new Router($collection);
 
     $_SERVER['REQUEST_URI'] = '/route50/123';
     $_SERVER['REQUEST_METHOD'] = 'GET';

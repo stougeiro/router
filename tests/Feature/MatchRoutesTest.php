@@ -18,7 +18,7 @@ beforeEach(function () {
     $file = __DIR__ . '/../Unit/stubs/routes.php';
     $this->collection->load($file);
 
-    $this->router = new Router($this->collection, $this->cache, true);
+    $this->router = new Router($this->collection, $this->cache);
 });
 
 it('matches static route', function () {
@@ -71,7 +71,7 @@ it('matches route with slug placeholder', function () {
 
 it('returns null when no segment group exists', function () {
     $this->collection->load(__DIR__ . '/../Unit/stubs/routes.php');
-    $router = new \STDW\Http\Router\Router($this->collection, $this->cache, false);
+    $router = new \STDW\Http\Router\Router($this->collection);
 
     $_SERVER['REQUEST_URI'] = '/a/b/c/d/e';
     $_SERVER['REQUEST_METHOD'] = 'GET';

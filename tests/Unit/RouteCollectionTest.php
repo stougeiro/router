@@ -2,6 +2,7 @@
 
 use STDW\Contract\Cache\CacheInterface;
 use STDW\Http\Router\Exception\RouterException;
+use STDW\Http\Router\RouteCollection;
 use Tests\Support\TestableRouteCollection;
 
 beforeEach(function () {
@@ -215,3 +216,12 @@ it('throws on duplicate route name', function () {
         'type' => 'static',
     ]);
 })->throws(RouterException::class, "Route 'users' cannot be named by already registered 'users.index'");
+
+it('loads routes without a cache', function () {
+    $collection = new RouteCollection();
+    $collection->load(__DIR__ . '/../Unit/stubs/routes.php');
+
+    $routes = $collection->all()['routes'];
+
+    expect($routes)->not->toBeEmpty();
+});

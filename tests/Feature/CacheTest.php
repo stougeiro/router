@@ -19,7 +19,7 @@ it('saves cache after loading routes', function () {
     $file = __DIR__ . '/../Unit/stubs/routes.php';
     $this->collection->load($file);
 
-    $router = new Router($this->collection, $this->cache, true);
+    $router = new Router($this->collection, $this->cache);
 
     expect($this->cache->has('routes'))->toBeTrue();
 });
@@ -31,27 +31,27 @@ it('uses cache when available', function () {
     ];
     $this->cache->set('routes', $cached);
 
-    $router = new Router($this->collection, $this->cache, true);
+    $router = new Router($this->collection, $this->cache);
 
     expect($this->cache->has('routes'))->toBeTrue();
 });
 
-it('deletes cache when withCache is false', function () {
+it('does not touch cache when no cache is provided', function () {
     $this->cache->set('routes', ['routes' => [], 'names' => []]);
 
-    $router = new Router($this->collection, $this->cache, false);
+    new Router($this->collection);
 
-    expect($this->cache->has('routes'))->toBeFalse();
+    expect($this->cache->has('routes'))->toBeTrue();
 });
 
-it('loads from cache when withCache is true and cache exists', function () {
+it('loads from cache when cache is provided', function () {
     $cached = [
         'routes' => [0 => ['static' => ['' => ['controller' => 'TestController', 'route' => '/^\/$/']]]],
         'names' => ['home' => ''],
     ];
     $this->cache->set('routes', $cached);
 
-    $router = new Router($this->collection, $this->cache, true);
+    $router = new Router($this->collection, $this->cache);
 
     expect($this->cache->has('routes'))->toBeTrue();
 });
@@ -62,7 +62,7 @@ it('falls back to empty routes when the cache payload is invalid', function () {
     $cache->method('get')->willReturn('invalid');
 
     $collection = new \STDW\Http\Router\RouteCollection($cache);
-    $router = new \STDW\Http\Router\Router($collection, $cache, true);
+    $router = new \STDW\Http\Router\Router($collection, $cache);
 
     $_SERVER['REQUEST_URI'] = '/missing';
     $_SERVER['REQUEST_METHOD'] = 'GET';
